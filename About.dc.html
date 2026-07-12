@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#F7F4EC;}
+  * { box-sizing: border-box; }
+  a { text-decoration:none; }
+  ::selection{ background:#B9975B; color:#F7F4EC; }
+  @media (max-width: 780px){
+    .nav-desktop{ display:none !important; }
+    .nav-toggle{ display:block !important; }
+    .nav-row{ padding:16px 20px !important; }
+    .logo-text{ font-size:17px !important; }
+    .header-pad{ padding:72px 20px 8px !important; }
+    .bio-pad{ padding:40px 20px 72px !important; }
+    .section-pad-lg{ padding:64px 20px !important; }
+    .grid-2{ grid-template-columns:1fr !important; gap:36px !important; }
+    .grid-2 > div:first-child{ position:static !important; }
+    .values-row{ grid-template-columns:1fr !important; border-top:none !important; border-bottom:none !important; }
+    .values-row > div{ border-right:none !important; border-bottom:1px solid rgba(183,151,91,0.3) !important; padding:24px 0 !important; }
+    .values-row > div:last-child{ border-bottom:none !important; }
+  }
+</style>
+</helmet>
+
+<div style="font-family:'Jost',sans-serif;background:#F7F4EC;color:#161B18;min-height:100vh;overflow-x:hidden;">
+
+  <!-- NAV -->
+  <div data-screen-label="nav" style="position:sticky;top:0;z-index:100;background:rgba(247,244,236,0.92);backdrop-filter:blur(6px);border-bottom:1px solid rgba(183,151,91,0.35);">
+    <div class="nav-row" style="max-width:1240px;margin:0 auto;padding:20px 32px;display:flex;align-items:center;justify-content:space-between;">
+      <a href="Home.dc.html" class="logo-text" style="font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:0.12em;color:#183029;font-weight:500;">RAFAEL SILV&Eacute;RIO</a>
+      <div style="display:flex;gap:40px;align-items:center;" class="nav-desktop">
+        <a href="Home.dc.html" style="font-size:12px;letter-spacing:0.14em;color:#183029;font-weight:500;text-transform:uppercase;padding-bottom:4px;border-bottom:1px solid transparent;">Home</a>
+        <a href="About.dc.html" style="font-size:12px;letter-spacing:0.14em;color:#B9975B;font-weight:500;text-transform:uppercase;border-bottom:1px solid #B9975B;padding-bottom:4px;">About me</a>
+        <a href="Weddings.dc.html" style="font-size:12px;letter-spacing:0.14em;color:#183029;font-weight:500;text-transform:uppercase;padding-bottom:4px;border-bottom:1px solid transparent;">Fotografia de Casamento</a>
+      </div>
+      <button onclick="{{ toggleMenu }}" style="display:none;background:none;border:none;cursor:pointer;padding:6px;" class="nav-toggle">
+        <div style="width:22px;height:1px;background:#183029;margin-bottom:6px;"></div>
+        <div style="width:22px;height:1px;background:#183029;margin-bottom:6px;"></div>
+        <div style="width:14px;height:1px;background:#183029;"></div>
+      </button>
+    </div>
+    <sc-if value="{{ menuOpen }}">
+      <div style="padding:0 32px 24px;display:flex;flex-direction:column;gap:16px;border-top:1px solid rgba(183,151,91,0.25);">
+        <a href="Home.dc.html" style="font-size:13px;letter-spacing:0.1em;color:#183029;text-transform:uppercase;padding-top:16px;">Home</a>
+        <a href="About.dc.html" style="font-size:13px;letter-spacing:0.1em;color:#B9975B;text-transform:uppercase;">About me</a>
+        <a href="Weddings.dc.html" style="font-size:13px;letter-spacing:0.1em;color:#183029;text-transform:uppercase;">Fotografia de Casamento</a>
+      </div>
+    </sc-if>
+  </div>
+
+  <!-- HEADER -->
+  <div data-screen-label="header" class="header-pad" style="max-width:1240px;margin:0 auto;padding:100px 32px 20px;">
+    <div style="width:36px;height:1px;background:#B9975B;margin-bottom:26px;"></div>
+    <div style="font-size:12px;letter-spacing:0.22em;color:#B9975B;text-transform:uppercase;margin-bottom:14px;">Sobre</div>
+    <h1 style="font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(38px,6vw,64px);color:#183029;margin:0;">Quem &eacute; Rafael?</h1>
+  </div>
+
+  <!-- PORTRAIT + BIO -->
+  <div data-screen-label="bio" class="grid-2 bio-pad" style="max-width:1240px;margin:0 auto;padding:60px 32px 120px;display:grid;grid-template-columns:0.85fr 1.15fr;gap:80px;align-items:start;">
+    <div style="aspect-ratio:4/5;background:repeating-linear-gradient(135deg,#1f3b34 0px,#1f3b34 14px,#24443c 14px,#24443c 28px);display:flex;align-items:center;justify-content:center;position:sticky;top:120px;">
+      <span style="font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:0.08em;color:rgba(247,244,236,0.55);text-transform:uppercase;text-align:center;padding:0 20px;">foto: retrato de Rafael</span>
+    </div>
+    <div>
+      <p style="font-size:17px;line-height:1.9;color:rgba(22,27,24,0.75);margin:0 0 22px;">Desde pequeno, Rafael observa o mundo em sil&ecirc;ncio. Curioso, atento, fascinado por tudo o que &eacute; real. Na fotografia, encontrou mais do que um of&iacute;cio &mdash; encontrou uma forma de sentir o tempo.</p>
+      <p style="font-size:17px;line-height:1.9;color:rgba(22,27,24,0.75);margin:0 0 22px;">Guarda o que passa, sem deix&aacute;-lo se perder. Seu olhar &eacute; documental, mas sua alma &eacute; est&eacute;tica: acredita que cada registro carrega um peda&ccedil;o de verdade, e que a beleza est&aacute; justamente a&iacute; &mdash; em viver e deixar viver.</p>
+      <p style="font-size:17px;line-height:1.9;color:rgba(22,27,24,0.75);margin:0 0 40px;">Fotografar o que &eacute; feliz tamb&eacute;m o faz feliz. E &eacute; por isso que faz o que faz.</p>
+
+      <div class="values-row" style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(183,151,91,0.3);border-bottom:1px solid rgba(183,151,91,0.3);margin-bottom:44px;">
+        <div style="padding:28px 24px 28px 0;border-right:1px solid rgba(183,151,91,0.3);">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:15px;color:#B9975B;margin-bottom:8px;">01</div>
+          <div style="font-size:13px;letter-spacing:0.06em;color:#183029;text-transform:uppercase;margin-bottom:6px;">Sensibilidade</div>
+          <div style="font-size:13.5px;line-height:1.6;color:rgba(22,27,24,0.6);">Ver antes de registrar.</div>
+        </div>
+        <div style="padding:28px 24px;border-right:1px solid rgba(183,151,91,0.3);">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:15px;color:#B9975B;margin-bottom:8px;">02</div>
+          <div style="font-size:13px;letter-spacing:0.06em;color:#183029;text-transform:uppercase;margin-bottom:6px;">Verdade</div>
+          <div style="font-size:13.5px;line-height:1.6;color:rgba(22,27,24,0.6);">Sem poses forçadas.</div>
+        </div>
+        <div style="padding:28px 0 28px 24px;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:15px;color:#B9975B;margin-bottom:8px;">03</div>
+          <div style="font-size:13px;letter-spacing:0.06em;color:#183029;text-transform:uppercase;margin-bottom:6px;">Tempo</div>
+          <div style="font-size:13.5px;line-height:1.6;color:rgba(22,27,24,0.6);">O que fica, não o que passa.</div>
+        </div>
+      </div>
+
+      <a href="Weddings.dc.html" style="font-size:12px;letter-spacing:0.14em;color:#183029;text-transform:uppercase;border-bottom:1px solid #B9975B;padding-bottom:4px;">Ver fotografia de casamento</a>
+    </div>
+  </div>
+
+  <!-- QUOTE -->
+  <div data-screen-label="quote" class="section-pad-lg" style="background:#183029;padding:120px 32px;text-align:center;">
+    <div style="max-width:760px;margin:0 auto;">
+      <div style="width:36px;height:1px;background:#B9975B;margin:0 auto 32px;"></div>
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(22px,3vw,32px);line-height:1.6;color:#F7F4EC;margin:0 0 28px;">&ldquo;A fotografia &eacute; como a poesia, s&oacute; que visual. Tudo depende de quem est&aacute; olhando e se est&aacute; prestando aten&ccedil;&atilde;o suficiente.&rdquo;</p>
+      <div style="font-size:12px;letter-spacing:0.16em;color:#B9975B;text-transform:uppercase;">&mdash; Rafael Silv&eacute;rio</div>
+    </div>
+  </div>
+
+  <!-- CONTACT CTA -->
+  <div data-screen-label="cta" class="section-pad-lg" style="background:#EFE9DA;padding:140px 32px;text-align:center;">
+    <div style="max-width:640px;margin:0 auto;">
+      <div style="font-size:12px;letter-spacing:0.2em;color:#B9975B;text-transform:uppercase;margin-bottom:20px;">Vamos nos conhecer</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(28px,4vw,44px);color:#183029;margin:0;line-height:1.25;">Que tal contar sua hist&oacute;ria pra mim?</h2>
+    </div>
+  </div>
+
+  <!-- WHATSAPP -->
+  <a href="https://wa.me/55000000000" target="_blank" rel="noopener" style="position:fixed;right:28px;bottom:28px;z-index:200;width:64px;height:64px;border-radius:50%;background:#183029;border:1px solid #B9975B;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(24,48,41,0.35);">
+    <svg width="30" height="30" viewBox="0 0 24 24" style="display:block;">
+      <path fill="#F7F4EC" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 1.67c4.55 0 8.24 3.69 8.24 8.24 0 4.55-3.69 8.24-8.24 8.24-1.61 0-3.16-.46-4.5-1.32l-.32-.2-3.12.82.83-3.04-.21-.31a8.19 8.19 0 0 1-1.27-4.4c.01-4.54 3.7-8.23 8.25-8.23zm4.52 10.65c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.92-1.19-.71-.63-1.19-1.41-1.33-1.65-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/>
+    </svg>
+  </a>
+
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { menuOpen: false };
+  toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
+  renderVals() {
+    return { menuOpen: this.state.menuOpen, toggleMenu: this.toggleMenu };
+  }
+}
+
+</script>
+</body>
+</html>

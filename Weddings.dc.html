@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#F7F4EC;}
+  * { box-sizing: border-box; }
+  a { text-decoration:none; }
+  ::selection{ background:#B9975B; color:#F7F4EC; }
+  @media (max-width: 780px){
+    .nav-desktop{ display:none !important; }
+    .nav-toggle{ display:block !important; }
+    .nav-row{ padding:16px 20px !important; }
+    .logo-text{ font-size:17px !important; }
+    .hero-pad{ padding:0 20px 56px !important; }
+    .section-pad{ padding:56px 20px !important; }
+    .section-pad-lg{ padding:64px 20px !important; }
+    .gallery-grid{ grid-template-columns:repeat(2,1fr) !important; padding:0 20px 72px !important; }
+    .gallery-item{ grid-column:span 2 !important; }
+    .includes-grid{ grid-template-columns:1fr !important; gap:32px !important; }
+    .includes-grid > div{ border-right:none !important; padding:0 !important; }
+  }
+</style>
+</helmet>
+
+<div style="font-family:'Jost',sans-serif;background:#F7F4EC;color:#161B18;min-height:100vh;overflow-x:hidden;">
+
+  <!-- NAV -->
+  <div data-screen-label="nav" style="position:sticky;top:0;z-index:100;background:rgba(247,244,236,0.92);backdrop-filter:blur(6px);border-bottom:1px solid rgba(183,151,91,0.35);">
+    <div class="nav-row" style="max-width:1240px;margin:0 auto;padding:20px 32px;display:flex;align-items:center;justify-content:space-between;">
+      <a href="Home.dc.html" class="logo-text" style="font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:0.12em;color:#183029;font-weight:500;">RAFAEL SILV&Eacute;RIO</a>
+      <div style="display:flex;gap:40px;align-items:center;" class="nav-desktop">
+        <a href="Home.dc.html" style="font-size:12px;letter-spacing:0.14em;color:#183029;font-weight:500;text-transform:uppercase;padding-bottom:4px;border-bottom:1px solid transparent;">Home</a>
+        <a href="About.dc.html" style="font-size:12px;letter-spacing:0.14em;color:#183029;font-weight:500;text-transform:uppercase;padding-bottom:4px;border-bottom:1px solid transparent;">About me</a>
+        <a href="Weddings.dc.html" style="font-size:12px;letter-spacing:0.14em;color:#B9975B;font-weight:500;text-transform:uppercase;border-bottom:1px solid #B9975B;padding-bottom:4px;">Fotografia de Casamento</a>
+      </div>
+      <button onclick="{{ toggleMenu }}" style="display:none;background:none;border:none;cursor:pointer;padding:6px;" class="nav-toggle">
+        <div style="width:22px;height:1px;background:#183029;margin-bottom:6px;"></div>
+        <div style="width:22px;height:1px;background:#183029;margin-bottom:6px;"></div>
+        <div style="width:14px;height:1px;background:#183029;"></div>
+      </button>
+    </div>
+    <sc-if value="{{ menuOpen }}">
+      <div style="padding:0 32px 24px;display:flex;flex-direction:column;gap:16px;border-top:1px solid rgba(183,151,91,0.25);">
+        <a href="Home.dc.html" style="font-size:13px;letter-spacing:0.1em;color:#183029;text-transform:uppercase;padding-top:16px;">Home</a>
+        <a href="About.dc.html" style="font-size:13px;letter-spacing:0.1em;color:#183029;text-transform:uppercase;">About me</a>
+        <a href="Weddings.dc.html" style="font-size:13px;letter-spacing:0.1em;color:#B9975B;text-transform:uppercase;">Fotografia de Casamento</a>
+      </div>
+    </sc-if>
+  </div>
+
+  <!-- HERO -->
+  <div data-screen-label="hero" style="position:relative;height:78vh;min-height:520px;background:repeating-linear-gradient(135deg,#16281F 0px,#16281F 22px,#1B3128 22px,#1B3128 44px);display:flex;align-items:flex-end;">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(20,32,26,0.1) 0%, rgba(15,25,21,0.72) 100%);"></div>
+    <div style="position:absolute;top:24px;right:32px;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:0.08em;color:rgba(247,244,236,0.4);text-transform:uppercase;">foto: noivos de m&atilde;os dadas</div>
+    <div class="hero-pad" style="position:relative;max-width:1240px;margin:0 auto;padding:0 32px 80px;width:100%;">
+      <div style="width:36px;height:1px;background:#B9975B;margin-bottom:26px;"></div>
+      <div style="font-size:12px;letter-spacing:0.22em;color:#B9975B;text-transform:uppercase;margin-bottom:16px;">Fotografia de casamento</div>
+      <h1 style="font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(36px,6vw,68px);line-height:1.1;color:#F7F4EC;margin:0;max-width:760px;">Cada casal, uma hist&oacute;ria &uacute;nica.</h1>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div data-screen-label="intro" class="section-pad" style="max-width:840px;margin:0 auto;padding:110px 32px 90px;text-align:center;">
+    <p style="font-size:18px;line-height:1.85;color:rgba(22,27,24,0.75);margin:0;">N&atilde;o existem duas hist&oacute;rias iguais. Cada casal que fotografo comp&otilde;e uma trajet&oacute;ria pr&oacute;pria &mdash; e o casamento &eacute; s&oacute; o primeiro cap&iacute;tulo. Documentar esse in&iacute;cio tem sido a coisa mais fascinante que j&aacute; fiz.</p>
+  </div>
+
+  <!-- GALLERY -->
+  <div data-screen-label="gallery" class="gallery-grid" style="max-width:1240px;margin:0 auto;padding:0 32px 120px;display:grid;grid-template-columns:repeat(6,1fr);gap:16px;">
+    <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="6">
+      <div class="gallery-item" style="grid-column:span {{ g.span }};aspect-ratio:{{ g.ratio }};background:{{ g.bg }};display:flex;align-items:center;justify-content:center;">
+        <span style="font-family:ui-monospace,Menlo,monospace;font-size:9.5px;letter-spacing:0.06em;color:{{ g.labelColor }};text-align:center;padding:0 12px;text-transform:uppercase;">{{ g.label }}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <!-- INCLUDES -->
+  <div data-screen-label="includes" class="section-pad-lg" style="background:#183029;padding:110px 32px;">
+    <div style="max-width:1000px;margin:0 auto;">
+      <div style="font-size:12px;letter-spacing:0.2em;color:#B9975B;text-transform:uppercase;margin-bottom:18px;text-align:center;">O que est&aacute; inclu&iacute;do</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(28px,3.6vw,42px);color:#F7F4EC;margin:0 0 60px;text-align:center;">Um acompanhamento completo, do in&iacute;cio ao fim.</h2>
+      <div class="includes-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;">
+        <div style="padding:0 32px 0 0;border-right:1px solid rgba(183,151,91,0.3);">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:#B9975B;margin-bottom:14px;">01</div>
+          <div style="font-size:14px;letter-spacing:0.04em;color:#F7F4EC;text-transform:uppercase;margin-bottom:10px;">Pr&eacute;-produ&ccedil;&atilde;o</div>
+          <div style="font-size:14px;line-height:1.7;color:rgba(247,244,236,0.65);">Conversa, refer&ecirc;ncias e um roteiro do dia, feito com voc&ecirc;s.</div>
+        </div>
+        <div style="padding:0 32px;border-right:1px solid rgba(183,151,91,0.3);">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:#B9975B;margin-bottom:14px;">02</div>
+          <div style="font-size:14px;letter-spacing:0.04em;color:#F7F4EC;text-transform:uppercase;margin-bottom:10px;">Cobertura do dia</div>
+          <div style="font-size:14px;line-height:1.7;color:rgba(247,244,236,0.65);">Dos preparativos &agrave; festa, documentando cada instante real.</div>
+        </div>
+        <div style="padding:0 0 0 32px;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:#B9975B;margin-bottom:14px;">03</div>
+          <div style="font-size:14px;letter-spacing:0.04em;color:#F7F4EC;text-transform:uppercase;margin-bottom:10px;">Entrega</div>
+          <div style="font-size:14px;line-height:1.7;color:rgba(247,244,236,0.65);">Galeria editada com cuidado, pronta para guardar por gera&ccedil;&otilde;es.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div data-screen-label="testimonials" class="section-pad-lg" style="padding:120px 32px;">
+    <div style="max-width:760px;margin:0 auto;text-align:center;">
+      <div style="font-size:12px;letter-spacing:0.2em;color:#B9975B;text-transform:uppercase;margin-bottom:18px;">Depoimentos</div>
+      <sc-for list="{{ testimonials }}" as="t" hint-placeholder-count="1">
+        <sc-if value="{{ t.active }}">
+          <div>
+            <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(19px,2.4vw,25px);line-height:1.7;color:#161B18;margin:0 0 28px;">&ldquo;{{ t.quote }}&rdquo;</p>
+            <div style="font-size:13px;letter-spacing:0.1em;color:#183029;text-transform:uppercase;">{{ t.name }}</div>
+          </div>
+        </sc-if>
+      </sc-for>
+      <div style="display:flex;justify-content:center;gap:10px;margin-top:44px;">
+        <sc-for list="{{ testimonials }}" as="t" hint-placeholder-count="3">
+          <button onclick="{{ t.select }}" style="width:{{ t.dotSize }};height:{{ t.dotSize }};border-radius:50%;border:none;background:{{ t.dotColor }};cursor:pointer;padding:0;"></button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT CTA -->
+  <div data-screen-label="cta" class="section-pad-lg" style="background:#EFE9DA;padding:140px 32px;text-align:center;">
+    <div style="max-width:640px;margin:0 auto;">
+      <div style="font-size:12px;letter-spacing:0.2em;color:#B9975B;text-transform:uppercase;margin-bottom:20px;">Sua agenda de 2026 est&aacute; aberta</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(28px,4vw,44px);color:#183029;margin:0;line-height:1.25;">Vamos documentar o seu grande dia?</h2>
+    </div>
+  </div>
+
+  <!-- WHATSAPP -->
+  <a href="https://wa.me/55000000000" target="_blank" rel="noopener" style="position:fixed;right:28px;bottom:28px;z-index:200;width:64px;height:64px;border-radius:50%;background:#183029;border:1px solid #B9975B;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(24,48,41,0.35);">
+    <svg width="30" height="30" viewBox="0 0 24 24" style="display:block;">
+      <path fill="#F7F4EC" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 1.67c4.55 0 8.24 3.69 8.24 8.24 0 4.55-3.69 8.24-8.24 8.24-1.61 0-3.16-.46-4.5-1.32l-.32-.2-3.12.82.83-3.04-.21-.31a8.19 8.19 0 0 1-1.27-4.4c.01-4.54 3.7-8.23 8.25-8.23zm4.52 10.65c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.92-1.19-.71-.63-1.19-1.41-1.33-1.65-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/>
+    </svg>
+  </a>
+
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    menuOpen: false,
+    activeTestimonial: 0,
+  };
+  toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
+
+  galleryData = [
+    { label: 'making of da noiva', span: 3, ratio: '4/5', bg: "repeating-linear-gradient(135deg,#E4DDCB 0px,#E4DDCB 16px,#DAD1BA 16px,#DAD1BA 32px)", labelColor: 'rgba(24,48,41,0.45)' },
+    { label: 'cerimônia', span: 3, ratio: '4/5', bg: "repeating-linear-gradient(135deg,#1f3b34 0px,#1f3b34 14px,#24443c 14px,#24443c 28px)", labelColor: 'rgba(247,244,236,0.55)' },
+    { label: 'detalhe: buquê', span: 2, ratio: '1/1', bg: "repeating-linear-gradient(135deg,#1f3b34 0px,#1f3b34 14px,#24443c 14px,#24443c 28px)", labelColor: 'rgba(247,244,236,0.55)' },
+    { label: 'primeiro olhar', span: 2, ratio: '1/1', bg: "repeating-linear-gradient(135deg,#E4DDCB 0px,#E4DDCB 16px,#DAD1BA 16px,#DAD1BA 32px)", labelColor: 'rgba(24,48,41,0.45)' },
+    { label: 'aliancas', span: 2, ratio: '1/1', bg: "repeating-linear-gradient(135deg,#1f3b34 0px,#1f3b34 14px,#24443c 14px,#24443c 28px)", labelColor: 'rgba(247,244,236,0.55)' },
+    { label: 'festa e celebração', span: 6, ratio: '16/7', bg: "repeating-linear-gradient(135deg,#E4DDCB 0px,#E4DDCB 16px,#DAD1BA 16px,#DAD1BA 32px)", labelColor: 'rgba(24,48,41,0.45)' },
+  ];
+
+  testimonialData = [
+    { quote: "Rafael capturou não só os momentos, mas as emoções do nosso dia. Simplesmente impecável.", name: "Bianca & Felipe" },
+    { quote: "Foi um espetáculo relembrar cada detalhe através das fotos. Uma das melhores escolhas que fizemos.", name: "Paula & Alexandre" },
+    { quote: "Tudo tem a nossa alma ali. Obrigada pela calma, pelo carinho, pelo profissionalismo.", name: "Ana & Fred" },
+  ];
+
+  renderVals() {
+    const active = this.state.activeTestimonial;
+    const testimonials = this.testimonialData.map((t, i) => ({
+      quote: t.quote,
+      name: t.name,
+      active: i === active,
+      select: () => this.setState({ activeTestimonial: i }),
+      dotSize: i === active ? '9px' : '7px',
+      dotColor: i === active ? '#B9975B' : 'rgba(24,48,41,0.25)',
+    }));
+    return {
+      menuOpen: this.state.menuOpen,
+      toggleMenu: this.toggleMenu,
+      gallery: this.galleryData,
+      testimonials,
+    };
+  }
+}
+
+</script>
+</body>
+</html>
